@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+}
+
+:root {
+  --radius: 1rem;
+  --background: #fff0f6;
+  --foreground: #4a1d3a;
+  --card: #ffffff;
+  --card-foreground: #4a1d3a;
+  --primary: #ff4f9a;
+  --primary-foreground: #ffffff;
+  --primary-deep: #d6327a;
+  --accent: #ffd84d;
+  --muted: #ffe4f0;
+  --muted-foreground: #a85c82;
+  --border: #ffc2dd;
+  --input: #ffc2dd;
+  --ring: #ff4f9a;
+  --destructive: #e6395a;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html,
+body,
+#root {
+  min-height: 100dvh;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+html,
+body {
+  overscroll-behavior: none;
+}
+
+body {
+  margin: 0;
+  font-family: ui-rounded, 'SF Pro Rounded', 'Nunito', ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+button,
+[data-slot='button'] {
+  touch-action: manipulation;
+}
+
+@keyframes party-reaction-float {
+  0% {
+    transform: translateY(0) scale(0.6);
+    opacity: 1;
+  }
+  14% {
+    transform: translateY(-40px) scale(1.15);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-220px) scale(1);
+    opacity: 0;
+  }
+}
+
+.party-reaction {
+  animation: party-reaction-float 2.2s ease-out forwards;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── chansTV 3D touches ───────────────────────────────────────── */
+
+/* Poster cards tilt toward the pointer in perspective (vars set in PosterCard). */
+.tilt-3d {
+  --rx: 0deg;
+  --ry: 0deg;
+  --lift: 0;
+  transform: perspective(700px) rotateX(var(--rx)) rotateY(var(--ry))
+    translateY(calc(var(--lift) * -6px)) scale(calc(1 + var(--lift) * 0.05));
+  transition: transform 180ms ease-out, box-shadow 180ms ease-out;
+  box-shadow: 0 calc(4px + var(--lift) * 10px) calc(10px + var(--lift) * 16px)
+    rgb(214 50 122 / calc(0.22 + var(--lift) * 0.2));
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.tilt-3d .tilt-shine {
+  background: radial-gradient(
+    circle at var(--sx, 50%) var(--sy, 0%),
+    rgb(255 255 255 / 0.45),
+    transparent 55%
+  );
+  opacity: var(--lift);
+  transition: opacity 180ms ease-out;
+}
+
+/* Puffy "press down" buttons. */
+.btn-3d {
+  box-shadow: 0 4px 0 var(--primary-deep), 0 8px 14px rgb(214 50 122 / 0.3);
+  transform: translateY(0);
+  transition: transform 90ms ease-out, box-shadow 90ms ease-out;
+}
+.btn-3d:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--primary-deep), 0 3px 6px rgb(214 50 122 / 0.3);
+}
+
+/* Floating, gently turning logo. */
+@keyframes chans-float {
+  0%, 100% { transform: perspective(600px) translateY(0) rotateY(-10deg) rotateX(4deg); }
+  50% { transform: perspective(600px) translateY(-4px) rotateY(10deg) rotateX(-4deg); }
+}
+.logo-3d {
+  animation: chans-float 4s ease-in-out infinite;
+  filter: drop-shadow(0 6px 6px rgb(214 50 122 / 0.25));
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-3d { animation: none; }
+  .tilt-3d { transition: none; }
+}

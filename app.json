@@ -1,0 +1,76 @@
+{
+  "expo": {
+    "name": "chansTV",
+    "slug": "flick",
+    "version": "0.0.0",
+    "orientation": "default",
+    "icon": "./assets/applogo/ic_launcher.png",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#FFF0F6",
+    "scheme": "flick",
+    "ios": {
+      "supportsTablet": true,
+      "icon": "./assets/applogo/ic_launcher.png",
+      "bundleIdentifier": "com.wfrdee.flick",
+      "infoPlist": {
+        "NSCameraUsageDescription": "chansTV uses the camera so you can join a watch-party video call.",
+        "NSMicrophoneUsageDescription": "chansTV uses the microphone so you can join a watch-party video call.",
+        "NSDocumentsFolderUsageDescription": "chansTV uses Documents to store and open downloaded videos.",
+        "NSDownloadsFolderUsageDescription": "chansTV uses Downloads so you can save and open local files.",
+        "NSDesktopFolderUsageDescription": "chansTV uses Desktop so you can open local video files.",
+        "LSSupportsOpeningDocumentsInPlace": true
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#FFF0F6",
+        "foregroundImage": "./assets/applogo/ic_launcher_foreground.png",
+        "backgroundImage": "./assets/applogo/ic_launcher_background.png",
+        "monochromeImage": "./assets/applogo/ic_launcher_monochrome.png"
+      },
+      "cleartextTrafficPermitted": true,
+      "permissions": [
+        "android.permission.INTERNET",
+        "android.permission.ACCESS_NETWORK_STATE",
+        "android.permission.ACCESS_WIFI_STATE",
+        "android.permission.REQUEST_INSTALL_PACKAGES",
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS"
+      ],
+      "predictiveBackGestureEnabled": true,
+      "package": "com.flickv4",
+      "versionCode": 1
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "react-native-video",
+        {
+          "enableBackgroundAudio": true,
+          "enableAndroidPictureInPicture": true
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#FF4F9A"
+        }
+      ],
+      "@kesha-antonov/react-native-background-downloader",
+      "expo-screen-orientation",
+      "./plugins/withLeanbackTv",
+      "./plugins/withNotifeeAndroidMaven",
+      "./plugins/withMacCatalyst",
+      [
+        "@config-plugins/react-native-webrtc",
+        {
+          "cameraPermission": "chansTV uses the camera so you can join a watch-party video call.",
+          "microphonePermission": "chansTV uses the microphone so you can join a watch-party video call."
+        }
+      ]
+    ]
+  }
+}
