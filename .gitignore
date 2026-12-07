@@ -50,3 +50,6 @@ streamflix-main/*
 
 flixquest-scraper-main/*
 flixquest-main/*
+# Cloudflare / Wrangler
+.wrangler/
+.dev.vars

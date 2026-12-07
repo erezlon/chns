@@ -1,0 +1,20 @@
+// Cloudflare deploy for the chansTV web app (party-server/web).
+// The phone/TV app (Expo) is not a website; this deploys the web app only.
+// Set the TMDB key once:  npx wrangler secret put TMDB_API_KEY
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "chns",
+  "main": "cloudflare/worker.js",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+  "build": {
+    "command": "npm --prefix party-server/web ci && npm --prefix party-server/web run build"
+  },
+  "assets": {
+    "directory": "party-server/public",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": true
+  },
+  "vars": { "APP_VERSION": "2.1.5" }
+}
