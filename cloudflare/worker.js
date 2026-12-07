@@ -27,6 +27,14 @@ const isAllowedTmdbPath = (p) =>
   /^\/tv\/\d+\/(videos|credits|similar|images|external_ids|content_ratings)$/.test(p) ||
   /^\/tv\/\d+\/season\/\d+$/.test(p);
 
+/** Accept the key however it was pasted: quotes, spaces, "Bearer " prefix. */
+const readKey = (env) =>
+  String(env.TMDB_API_KEY || '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/^Bearer\s+/i, '')
+    .replace(/^["'\s]+|["'\s]+$/g, '');
+
 const json = (status, body, extra = {}) =>
   new Response(JSON.stringify(body), {
     status,
@@ -35,8 +43,13 @@ const json = (status, body, extra = {}) =>
 
 const serveTmdb = async (request, url, env, ctx) => {
   if (request.method !== 'GET') return json(405, { status_message: 'Method not allowed' });
-  const key = (env.TMDB_API_KEY || '').trim();
-  if (!key) return json(503, { status_message: 'TMDB_API_KEY is not configured' });
+  const key = readKey(env);
+  if (!key) {
+    return json(503, {
+      status_message:
+        'TMDB_API_KEY is not configured. Add it as a secret on this Worker in the Cloudflare dashboard.',
+    });
+  }
 
   const tmdbPath = url.pathname.replace(/^\/tmdb/, '') || '/';
   if (!isAllowedTmdbPath(tmdbPath)) return json(404, { status_message: 'Not found' });
@@ -77,7 +90,15 @@ export default {
     const p = url.pathname;
 
     if (p.startsWith('/tmdb/')) return serveTmdb(request, url, env, ctx);
-    if (p === '/health') return json(200, { ok: true, version: env.APP_VERSION || '0.0.0' });
+    if (p === '/health') {
+      const key = readKey(env);
+      return json(200, {
+        ok: true,
+        version: env.APP_VERSION || '0.0.0',
+        // Never reveals the key: only whether one is set and which kind.
+        tmdb: !key ? 'missing' : key.startsWith('eyJ') ? 'read-access-token' : 'api-key',
+      });
+    }
     if (p === '/rooms') return json(200, { rooms: [] });
     if (p === '/app' || p === '/app/') return json(404, { error: 'No app release configured' });
     if (p === '/ws') return json(501, { error: 'Watch parties need the party server' });
